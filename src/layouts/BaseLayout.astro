@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { personal } from '../data/portfolio';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = `${personal.name} — ${personal.title}`,
+  description = personal.summary,
+  image = '/og-image.png',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: personal.name,
+  jobTitle: personal.title,
+  email: personal.email,
+  telephone: personal.phone,
+  url: Astro.site?.toString(),
+  sameAs: [personal.linkedin, personal.github].filter(Boolean),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Gurugram',
+    addressRegion: 'Haryana',
+    addressCountry: 'IN',
+  },
+  knowsAbout: [
+    'React.js', 'Next.js', 'TypeScript', 'Node.js', 'NestJS',
+    'Full-Stack Web Development', 'Frontend Architecture',
+    'Core Web Vitals', 'RAG Pipelines', 'GraphQL',
+  ],
+});
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content={personal.name} />
+    <meta name="keywords" content="React developer, Next.js, TypeScript, Node.js, NestJS, Full-Stack Developer, Senior Web Developer, India" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Theme color -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0d14" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={jsonLd} />
+
+    <!-- Anti-FOUC theme script — MUST run before first paint -->
+    <script is:inline>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = stored ? stored === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+      })();
+    </script>
+
+    <!-- Intersection observer for section animations -->
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', function () {
+        var els = document.querySelectorAll('.section-animate');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                io.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          els.forEach(function (el) { io.observe(el); });
+        } else {
+          els.forEach(function (el) { el.classList.add('visible'); });
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>

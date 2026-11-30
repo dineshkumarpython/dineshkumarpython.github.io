@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — Page Not Found | Dinesh Kumar" description="The page you're looking for doesn't exist.">
+  <div
+    class="min-h-screen flex flex-col items-center justify-center px-4 text-center"
+    style="background: var(--surface-0);"
+  >
+    <div class="max-w-md space-y-6">
+      <span
+        class="font-mono text-9xl font-bold block"
+        style="color: var(--brand); opacity: 0.15;"
+        aria-hidden="true"
+      >404</span>
+      <h1 class="text-3xl font-bold -mt-4" style="color: var(--text-primary);">
+        Page Not Found
+      </h1>
+      <p style="color: var(--text-secondary);">
+        The page you're looking for has moved, been deleted, or never existed. Let's get you back to the portfolio.
+      </p>
+      <div class="flex gap-3 justify-center pt-2">
+        <a href={import.meta.env.BASE_URL || '/'} class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Back to Portfolio
+        </a>
+        <a href={`mailto:d.kumar.frontenddev@gmail.com`} class="btn-outline">
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
